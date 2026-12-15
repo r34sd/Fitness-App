@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user fitness profile, unit preferences, and daily/weekly targets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on the fitness dashboard."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL."
+        },
+        "dailyStepGoal": {
+          "type": "integer",
+          "description": "Daily step count target."
+        },
+        "dailyCalorieGoal": {
+          "type": "integer",
+          "description": "Daily active calories burned target."
+        },
+        "dailyActiveMinutesGoal": {
+          "type": "integer",
+          "description": "Daily active workout minutes target."
+        },
+        "dailyWaterGoalMl": {
+          "type": "integer",
+          "description": "Daily hydration target in milliliters."
+        },
+        "weeklyWorkoutGoal": {
+          "type": "integer",
+          "description": "Target number of workouts per week."
+        },
+        "targetWeightKg": {
+          "type": "number",
+          "description": "Target body weight in kilograms."
+        },
+        "useMetric": {
+          "type": "boolean",
+          "description": "Whether metric units (km, kg, ml) are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyStepGoal",
+        "dailyCalorieGoal",
+        "dailyActiveMinutesGoal",
+        "dailyWaterGoalMl",
+        "weeklyWorkoutGoal",
+        "targetWeightKg",
+        "useMetric",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "A logged or live-tracked workout session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workout owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Workout session title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["RUNNING", "CYCLING", "STRENGTH", "HIIT", "YOGA", "SWIMMING", "WALKING", "OTHER"],
+          "description": "Workout activity category."
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["LIGHT", "MODERATE", "VIGOROUS"],
+          "description": "Perceived workout intensity."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Workout duration in minutes."
+        },
+        "caloriesBurned": {
+          "type": "integer",
+          "description": "Estimated or recorded calories burned."
+        },
+        "distanceKm": {
+          "type": "number",
+          "description": "Optional distance covered in kilometers."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional workout notes or exercise breakdown."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date in YYYY-MM-DD format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workout was logged (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workout was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "intensity",
+        "durationMinutes",
+        "caloriesBurned",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily step count, hydration, and manual activity totals keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date in YYYY-MM-DD format matching document ID."
+        },
+        "steps": {
+          "type": "integer",
+          "description": "Total steps recorded for this date."
+        },
+        "waterMl": {
+          "type": "integer",
+          "description": "Total water intake in milliliters for this date."
+        },
+        "manualActiveMinutes": {
+          "type": "integer",
+          "description": "Additional manual active minutes logged outside workouts."
+        },
+        "manualCalories": {
+          "type": "integer",
+          "description": "Additional manual active calories logged outside workouts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when daily log was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when daily log was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "steps",
+        "waterMl",
+        "manualActiveMinutes",
+        "manualCalories",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Body weight measurement entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Measured weight in kilograms."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date in YYYY-MM-DD format."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional measurement note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "weightKg",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, goals, and unit preferences isolated per authenticated user."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout logs subcollection."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily steps, hydration, and activity summaries keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "Body weight tracking history subcollection."
+    }
+  }
+}

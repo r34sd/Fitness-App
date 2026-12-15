@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">PulseFit</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_tagline">Train Smarter. Move Daily.</string>
+    <string name="auth_subtitle">Track live workouts, daily steps, hydration, and personal fitness milestones with cloud sync across devices.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_goals">Goals</string>
+
+    <!-- Today Dashboard -->
+    <string name="today_daily_rings">Daily Activity</string>
+    <string name="today_steps_label">Steps</string>
+    <string name="today_calories_label">Active kcal</string>
+    <string name="today_minutes_label">Active min</string>
+    <string name="today_water_label">Hydration</string>
+    <string name="today_start_live_workout">Start Live Session</string>
+    <string name="today_log_workout">Log Workout</string>
+    <string name="today_step_tracker_title">24/7 Background Tracking</string>
+    <string name="today_enable_pedometer">Enable Background Tracking</string>
+    <string name="today_sensor_live">Tracking steps &amp; sessions even while phone is closed</string>
+    <string name="today_sensor_paused">Background tracking paused • tap switch to resume</string>
+    <string name="today_sensor_manual">Grant activity access to auto-track while phone is closed</string>
+    <string name="today_recent_workouts">Today\'s Sessions</string>
+    <string name="today_no_workouts">No sessions logged today yet</string>
+    <string name="today_no_workouts_hint">Start a live timer or log a completed workout to build your streak.</string>
+
+    <!-- Background Notification -->
+    <string name="tracking_channel_name">Fitness Tracking</string>
+    <string name="tracking_channel_desc">Keeps step counting and active workout timers running while your phone is locked.</string>
+
+    <!-- Workouts -->
+    <string name="workouts_title">Workouts</string>
+    <string name="workouts_search_hint">Search sessions or notes</string>
+    <string name="workouts_empty_title">No workouts yet</string>
+    <string name="workouts_empty_hint">Tap + to start a live workout or log your last session.</string>
+
+    <!-- Progress -->
+    <string name="progress_title">Progress &amp; Insights</string>
+    <string name="progress_weekly_trends">7-Day Trends</string>
+    <string name="progress_body_weight">Body Weight</string>
+    <string name="progress_log_weight">Log Weight</string>
+
+    <!-- Goals -->
+    <string name="goals_title">Targets &amp; Profile</string>
+    <string name="goals_save">Save Goals</string>
+    <string name="goals_sign_out">Sign Out</string>
+
+    <!-- Errors -->
+    <string name="error_retry">Retry</string>
+</resources>

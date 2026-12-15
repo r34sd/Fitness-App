@@ -1,0 +1,6 @@
+{
+  "name": "PulseFit",
+  "description": "A fitness tracker app for logging workouts, tracking daily steps and hydration, setting personal goals, and reviewing weekly activity insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
